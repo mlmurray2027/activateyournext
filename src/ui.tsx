@@ -46,6 +46,11 @@ function totalPages() {
   return CHAPTERS.reduce((sum, chapter) => sum + chapter.pages.length, 0);
 }
 
+function fieldText(answers: Answers, id: string) {
+  const value = answers[id];
+  return typeof value === "string" ? value : "";
+}
+
 function pageNumber(ci: number, pi: number) {
   const prior = CHAPTERS.slice(0, ci).reduce((sum, chapter) => sum + chapter.pages.length, 0);
   return prior + pi + 1;
@@ -300,7 +305,7 @@ function Field({
       {question.kind === "short" && (
         <input
           className={question.id === "name" ? "name" : "line"}
-          value={str(answers, question.id)}
+          value={fieldText(answers, question.id)}
           placeholder={question.placeholder}
           autoComplete={question.input === "email" ? "email" : "name"}
           inputMode={question.input === "email" ? "email" : "text"}
@@ -314,7 +319,7 @@ function Field({
       {question.kind === "open" && (
         <>
           <textarea
-            value={str(answers, question.id)}
+            value={fieldText(answers, question.id)}
             placeholder={question.placeholder}
             aria-label={question.prompt}
             rows={6}
